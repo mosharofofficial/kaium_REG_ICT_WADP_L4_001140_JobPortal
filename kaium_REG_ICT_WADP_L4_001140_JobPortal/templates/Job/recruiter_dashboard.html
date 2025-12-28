@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Recruiter Dashboard{% endblock %}
+
+{% block content %}
+<h2>Recruiter Dashboard</h2>
+<a href="{% url 'post_job' %}" class="btn btn-primary mb-3">Post New Job</a>
+<h3>Your Jobs</h3>
+{% for job in jobs %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">{{ job.Title }}</h5>
+        <p class="card-text">{{ job.Job_Description }}</p>
+    </div>
+</div>
+{% endfor %}
+<h3>Applications</h3>
+{% for application in applications %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">{{ application.job.Title }}</h5>
+        <p class="card-text">Applicant: {{ application.applicant.username }}</p>
+        <p class="card-text">Status: {{ application.status }}</p>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

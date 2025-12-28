@@ -1,0 +1,78 @@
+
+
+<!DOCTYPE html>
+<html>
+<style>
+form {
+  border-radius: 5px;
+  background-color: #f2f2f2;
+  padding: 20px;
+}
+
+label {display: block;}
+
+input[type=text], select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+input[type=submit] {
+  width: 100%;
+  background-color: #4CAF50;
+  color: white;
+  padding: 14px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+input[type=submit]:hover {
+  background-color: #45a049;
+}
+</style>
+<body>
+
+<h2>Register Here</h2>
+
+<form action="" method="POST">
+    {% csrf_token %}
+  <label for="fname">User Name</label>
+  <input type="text" id="fname" name="username" placeholder="User Name..">
+
+  <label for="lname">Display Name</label>
+  <input type="text" id="lname" name="display_name" placeholder="Your Display name..">
+
+  <label for="lname">Email</label>
+  <input type="text" id="lname" name="display_name" placeholder="Your Email..">
+
+  <label for="lname">Password</label>
+  <input type="text" id="lname" name="password" placeholder="Your Password..">
+
+  <label for="lname">Confirm Password</label>
+  <input type="text" id="lname" name="confirm_password" placeholder="Your Password..">
+
+
+  <label for="country">User Type</label>
+  <select id="country" name="user_type">
+    <option value="Recruiters">Recruiters</option>
+    <option value="JobSeeker">JobSeeker</option>
+   
+  </select>
+  
+  <input type="submit" value="Submit">
+
+  <p>Already have an account</p><a href="{% url 'login' %}">log in</a>
+</form>
+
+</body>
+</html>
+
+    
+
+    

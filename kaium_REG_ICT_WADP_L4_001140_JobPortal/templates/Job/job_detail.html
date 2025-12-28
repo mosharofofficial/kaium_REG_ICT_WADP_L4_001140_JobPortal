@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Job Detail{% endblock %}
+
+{% block content %}
+<h2>{{ job.Title }}</h2>
+<p><strong>Description:</strong> {{ job.Job_Description }}</p>
+<p><strong>Skills:</strong> {{ job.Skills_Set }}</p>
+<p><strong>Openings:</strong> {{ job.Number_Of_Openings }}</p>
+<p><strong>Category:</strong> {{ job.Category }}</p>
+{% if user.is_authenticated and user.UserType == 'Jobseekers' %}
+<a href="{% url 'apply_job' job.id %}" class="btn btn-primary">Apply for Job</a>
+{% endif %}
+{% endblock %}

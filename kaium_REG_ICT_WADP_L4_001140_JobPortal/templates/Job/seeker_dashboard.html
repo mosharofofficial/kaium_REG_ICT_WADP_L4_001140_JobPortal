@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Seeker Dashboard{% endblock %}
+
+{% block content %}
+<h2>Seeker Dashboard</h2>
+<h3>Your Applications</h3>
+{% for application in applications %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">{{ application.job.Title }}</h5>
+        <p class="card-text">Status: {{ application.status }}</p>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}
